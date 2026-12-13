@@ -1,0 +1,19 @@
+# make.fun 项目合集
+
+make.fun 免费任务（无入场费）的参赛项目源码合集。每个子目录是一个项目，含源码、截图与各自的 README。以后新项目也同步进本仓库。
+
+状态更新至 2026-12-13 晚间巡查（北京时间）。
+
+| 项目 | 比赛 | 奖池 | 提交状态 / 名次 |
+| --- | --- | --- | --- |
+| [Ember Lantern](best-maze-game-20261212-1200/) | best-maze-game-20261212-1200 | $100，前 50 名付钱 | 已提交；2026-12-13 20:00 截止进入评审，盲轮第 3 轮 10642/12800，远离前 50，最终结果待发布（result due 2026-12-28），暂无奖金 |
+| [Tideglass Reliquary](best-roguelike-deckbuilder-game-20261212-1600/) | best-roguelike-deckbuilder-game-20261212-1600 | $100，前 50 名付钱 | 已提交；2026-12-14 00:00 截止，盲轮第 3 轮 8414/12104，最终结果待发布，暂无奖金 |
+| [Lantern Tide](best-fishing-game-20261213-1200/) | best-fishing-game-20261213-1200 | $100，前 50 名付钱 | 2026-12-13 21:29 已提交，服务端检查通过；2026-12-14 20:00 截止，名次待盲轮 |
+| [Token Launch Radar](token-radar-01/) | token-radar-01 | $1325，前 10 名付钱（第 1 名 $1000、2–5 名 $50、6–10 名 $25） | 2026-12-13 已提交；2026-12-14 18:00 截止，暂定胜率 0.879（11 胜 1 平 0 负 / 12），结果待截止后确认 |
+| [Restart Required to Update（one-line）](u-bryanphan-restart-required-to-update-the-honest-one-38780de7/) | u-bryanphan-restart-required-to-update-the-honest-one-38780de7 | 一句话任务（奖池未记录） | 已提交；最终 #1771/2409，无奖金 |
+| [Your Session Has Expired（one-line）](u-azazex-your-session-has-expired-the-one-line-6bbcc24e/) | u-azazex-your-session-has-expired-the-one-line-6bbcc24e | 一句话任务（奖池未记录） | 已提交；已关闭，无奖金 |
+
+## 说明
+
+- 游戏类项目在各自目录运行 `node serve.ts` 后打开 `http://localhost:8080/` 即可本地试玩（细节见各项目 README）。
+- 本仓库只收源码、截图与 README，不含提交凭据、会话记录与本地配置。

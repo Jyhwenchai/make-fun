@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Lantern</title>
+<meta name="description" content="Chart a moonlit hedge maze, collect ember shards and light the garden gate.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#ffdc93;--ink:#101933;--edge:#ba965a;--serif:Georgia,'Times New Roman',serif;color-scheme:dark}
+body{margin:0;overflow:hidden;background:#070e23;color:#f4ede3;font:17px/1.4 'Trebuchet MS',Arial,sans-serif;user-select:none}
+[hidden]{display:none!important}
+canvas{display:block}
+#scene,#lights{position:absolute;inset:0;pointer-events:none}
+#app{width:1280px;height:760px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1))}
+button{font:inherit;color:var(--gold);background:linear-gradient(#223250,#111d35);cursor:pointer;border:1px solid #a48a58;border-radius:10px;box-shadow:inset 0 0 0 3px #0b142540,0 3px 8px #03071766}
+body[data-shot] button{pointer-events:none}
+button:hover{filter:brightness(1.26);border-color:#ffe7ac}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid #87fff4;outline-offset:4px}
+svg{vertical-align:middle;flex:none}
+.icon{width:46px;height:46px;border-radius:50%;display:grid;place-content:center;padding:0}
+#sound{position:absolute;top:30px;right:40px;z-index:4}
+header{display:flex;align-items:center;position:absolute;inset:18px 24px auto;padding:0 76px 0 18px;height:70px;border:1px solid #bca06299;border-radius:18px;background:linear-gradient(115deg,#192848f7,#0a152df7);box-shadow:0 8px 24px #0005,inset 0 0 0 4px #0a102750;gap:13px}
+header h1{font:small-caps bold 30px var(--serif);letter-spacing:1px;margin:0 auto 0 0;color:var(--gold);white-space:nowrap}
+.metric{display:flex;align-items:center;gap:12px;padding:0 19px;border-left:1px solid #a1936b55;min-width:151px}
+.metric b{font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}
+small,.rule{font:700 12px/1.7 Arial,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:2.5px;display:block}
+#field{position:absolute;left:24px;top:102px;width:952px;height:640px;cursor:crosshair;touch-action:none}
+#sidebar{position:absolute;top:115px;right:37px;width:250px;text-align:center}
+#paper{color:#5e402c;border-radius:9px;box-shadow:0 10px 25px #030719aa,inset 0 0 24px #a662247d,inset 0 0 0 5px #deba79,inset 0 0 0 6px #b07a41;border:2px solid #6c462f;padding:14px 11px 12px;background:radial-gradient(ellipse at 44% 56%,#fff0c4,#edcb8f 80%,#bea06c);transform:rotate(1deg)}
+#paper h2,.guide h2{margin:0;font:small-caps bold 23px var(--serif);letter-spacing:1px}
+#map{width:220px;height:164px;margin:6px auto}
+#coverage{font-size:14px;font-weight:bold}
+.guide{padding:18px 16px;margin-top:18px;background:#0e1931e8;border:1px solid #75715e;border-radius:15px;box-shadow:0 8px 24px #0005}
+.guide h2{color:var(--gold)}
+.guide p{font-size:16px;line-height:1.5;margin:10px 0 0}
+.guide .row{font-size:15px;margin:13px 0 0;gap:12px}
+#notice{position:absolute;left:500px;top:92px;transform:translateX(-50%);border:1px solid var(--edge);background:#111832ef;color:var(--gold);font-weight:bold;border-radius:22px;padding:8px 22px;pointer-events:none}
+#veil{position:absolute;inset:-200%;background:#05091b84;pointer-events:none}
+.card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:512px;padding:42px 46px;text-align:center;border:2px solid #e7bc6f;border-radius:33px;background:radial-gradient(ellipse at 50% -10%,#31436988,transparent 56%),linear-gradient(145deg,#142341fa,#0b152cfb 65%,#182440fa);box-shadow:0 22px 54px 8px #020617bb,0 0 0 5px #08132ad9,inset 0 0 35px #071228}
+.card:before{content:'';position:absolute;inset:7px;border-radius:25px;border:1px solid #bd935477;pointer-events:none}
+.corner{position:absolute;width:60px;height:60px;top:12px;left:12px}
+.corner:nth-child(2){left:auto;right:12px;transform:scaleX(-1)}
+.corner:nth-child(3){top:auto;bottom:12px;transform:scaleY(-1)}
+.corner:nth-child(4){inset:auto 12px 12px auto;transform:scale(-1)}
+.crest{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:-15px auto 3px}
+.crest:before,.crest:after,.rule:before,.rule:after{content:'';display:block;height:1px;width:96px;background:linear-gradient(90deg,transparent,#e9be70)}
+.crest:after,.rule:after{transform:rotate(180deg)}
+.title{font:small-caps bold 78px/.87 var(--serif);margin:0;letter-spacing:1px;color:#ffe6a5;background:linear-gradient(#fff7d9 4%,#ffd68b 43%,#fff7cf 54%,#f4bb5c 95%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #784224) drop-shadow(0 3px 10px #ffb92830)}
+.title span{display:block;font-size:88px;letter-spacing:3px}
+.pitch{margin:18px -15px 21px;font:italic 20px/1.3 var(--serif);color:#ffedcb}
+.rows{display:grid;gap:12px;border-block:1px solid #bc9a5e55;padding:19px 0}
+.row{display:flex;align-items:center;gap:16px;text-align:left}
+.row strong{color:#ffdb91}
+.row svg{width:32px;height:32px}
+.rule{display:flex;justify-content:center;gap:16px;align-items:center;margin:19px 0 12px}
+#levels{display:flex;gap:12px;justify-content:center}
+#levels button{width:52px;height:44px;font:bold 21px var(--serif)}
+#levels [aria-pressed=true],.primary{background:linear-gradient(#ffe39a,#edaa45);color:#422617;border:1px solid #ffebba;box-shadow:0 4px 0 #915326,inset 0 0 0 3px #ffefb04f,0 3px 24px #ffac343b}
+.primary,.secondary{display:flex;align-items:center;justify-content:center;width:82%;margin:24px auto 0;height:58px;gap:22px;font:bold 24px var(--serif);letter-spacing:.6px}
+.primary:before,.primary:after{content:'✦';font-size:17px;color:#854410}
+#soundHint{position:absolute;inset:auto 0 13px;color:#efd9ae;font:14px/18px Arial,sans-serif;letter-spacing:.4px}
+.secondary{margin-top:16px;height:46px;font-size:19px}
+#modal:has(#stars:not([hidden])){left:calc(50% - 48px)}
+#modal h2{margin:10px 0 14px;font:bold 52px var(--serif);color:var(--gold)}
+#stars{display:flex;justify-content:center;align-items:end;gap:7px;margin-bottom:22px}
+#stats{display:flex;justify-content:space-around;border-block:1px solid #b993574f;padding:22px 0;font:bold 24px Arial}
+#best{color:#f8dba1;min-height:24px}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<canvas id="lights"></canvas>
+<main id="app">
+<div id="veil" hidden></div>
+<button class="icon" id="sound" aria-label="Toggle sound" title="Sound (M)"></button>
+<section id="game" hidden>
+<header>
+<span data-art="lamp"></span><h1>Ember Lantern</h1>
+<div class="metric"><span data-art="level"></span><b><small>Level</small><span id="number"></span></b></div>
+<div class="metric"><span data-art="time"></span><b><small>Time</small><span id="time"></span></b></div>
+<div class="metric"><span data-art="steps"></span><b><small>Steps</small><span id="steps"></span></b></div>
+<div class="metric"><span data-art="shard"></span><b><small>Shards</small><span id="shards"></span></b></div>
+<button id="pause" class="icon" data-art="pause" title="Pause (P or Esc)" aria-label="Pause"></button>
+<button id="restart" class="icon" data-art="restart" title="Restart level (R)" aria-label="Restart level"></button>
+</header>
+<canvas id="field" aria-label="Garden maze. Move with WASD, arrow keys or mouse."></canvas>
+<aside id="sidebar">
+<div id="paper"><h2>✧ Garden Map ✧</h2><canvas id="map"></canvas><div id="coverage"></div></div>
+<div class="guide">
+<div id="lock"></div>
+<h2 id="gateText"></h2>
+<p id="goal"></p>
+</div>
+<div class="guide">
+<h2>Controls</h2>
+<div class="row"><span data-art="keys"></span>WASD or arrows</div>
+<div class="row"><span data-art="mouse"></span>Click to walk</div>
+<div class="row"><span data-art="wisp"></span>Avoid wisps (+5s)</div>
+</div>
+</aside>
+<div id="notice" role="status" hidden></div>
+</section>
+<section id="cover" class="card">
+<div class="crest" data-art="crest"></div>
+<h1 class="title"><span>Ember</span>Lantern</h1>
+<p class="pitch">Carry your light through the moonlit maze.</p>
+<div class="rows">
+<div class="row"><span data-art="mouse"></span><span>Move with <strong>WASD</strong>, <strong>arrows</strong> or a <strong>click</strong>.</span></div>
+<div class="row"><span data-art="shard"></span><span>Find every <strong>ember shard</strong> to open the gate.</span></div>
+<div class="row"><span data-art="wisp"></span><span>Dodge <strong>mist wisps</strong> to avoid a 5s penalty.</span></div>
+</div>
+<div class="rule">Select level</div>
+<div id="levels" role="group" aria-label="Select level"></div>
+<button id="start" class="primary">Start Game</button>
+<div id="soundHint"></div>
+</section>
+<section id="modal" class="card" hidden>
+<div class="rule" id="resultLevel"></div>
+<h2 id="result"></h2>
+<div id="stars"></div>
+<div id="stats"></div>
+<p id="best"></p>
+<button class="primary" id="advance"></button>
+<button class="secondary" id="replay"></button>
+<button class="secondary" id="home">Level Select</button>
+</section>
+</main>
+<script src="src/config.js"></script>
+<script src="src/random.js"></script>
+<script src="src/world.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
