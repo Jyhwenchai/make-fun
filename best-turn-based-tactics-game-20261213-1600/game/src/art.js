@@ -159,8 +159,8 @@ function road(s) {
 }
 export function battlefield(s) {
   const rnd=randomSource(781+s.battle);
-  const tones=[['#899649','#9c994e','#87964e','#889c50','#9d9c50','#8b9045'],
-    ['#92844e','#a28449','#a68c4d','#95814d'],['#8b6047','#925f46','#865442','#855b4b']];
+  const tones=[['#57865d','#639168','#51815c','#59896c','#638962','#5b8b60'],
+    ['#3a6566','#456e68','#426660','#3e6a6c'],['#584256','#634357','#554052','#614251']];
   const palette=tones[s.battle-1];
   let base='',detail='',objects='';
   for (const p of cells) {
@@ -172,11 +172,11 @@ export function battlefield(s) {
       const c=rnd()>.5 ? '#ffda6818' : '#4d581f22';
       tile+=ellipse(rnd()*66,rnd()*64,rnd()*15+4,rnd()*9+3,c);
     }
-    for(let j=0;j<41;j++) {
+    for(let j=0;j<13;j++) {
       const color=['#44372355','#ffdb8c80','#49512c66','#ffdc6366'][j%4];
       tile+=group(rnd()*66,rnd()*64,poly('M-2 0L-1 -1L3 -2L1 0Z',color),.55+rnd());
     }
-    for(let j=0;j<3;j++) tile+=use('tuft',6+rnd()*54,10+rnd()*50,.28+rnd()*.6);
+    for(let j=0;j<2;j++) tile+=use('tuft',6+rnd()*54,10+rnd()*50,.28+rnd()*.6);
     if (rnd()>.44) tile+=use('bankstone',rnd()*52,5+rnd()*50,.5+rnd()*.48);
     detail+=group(x,y,tile);
     let shape='';
@@ -192,7 +192,7 @@ export function battlefield(s) {
     else if(kind==='e') shape=use('crack',0,0);
     objects+=group(x,y,shape);
   }
-  return `<svg viewBox="0 0 ${cols*66} 576">${base+road(s)+detail+(s.battle<3?river(s,rnd):'')+objects}</svg>`;
+  return `<svg viewBox="0 0 ${cols*66} 576">${base+'<g opacity=".62">'+road(s)+detail+'</g>'+(s.battle<3?river(s,rnd):'')+objects}</svg>`;
 }
 
 // Recurring panorama for the header, field dispatches and campaign ending.

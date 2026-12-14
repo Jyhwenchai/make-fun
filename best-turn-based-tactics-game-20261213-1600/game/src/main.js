@@ -1,9 +1,10 @@
 import {maps,randomSource,choices} from './maps.js';
 import {index,xOf,yOf,living,at,movement} from './board.js';
 import {heroes,recruit} from './units.js';
-import {beginTurn,finishTurn,execute,forecast,targets,statistics,log,fx,slamTiles} from './combat.js';
+import {beginTurn,finishTurn,execute,forecast,targets,statistics,log,fx} from './combat.js';
 import {enemyTurn} from './ai.js';
 import {mount,draw,preview,showEvent} from './render.js';
+import {recording} from './replay.js';
 import * as audio from './audio.js';
 
 const query=new URLSearchParams(location.search);
@@ -47,7 +48,7 @@ function render() {
   for (const event of s.events) {
     if (!skipping) {
       audio.cue(event.sound);
-      showEvent(event);
+      if (!s.impact) showEvent(event);
     }
   }
   s.events.length=0;
@@ -120,13 +121,32 @@ function* advance() {
     if (s.events.length) yield 440;
   }
 }
+// Capture the strike between the windup and a possible counter. Read the
+// events before render clears them, then give the clock its usual delay.
+function* nova(plan) {
+  const targets=plan.hits.map(({v})=>({v,before:v.hp}));
+  let resolved=false;
+  for (const delay of execute(s,plan)) {
+    if (!resolved && s.events.some(e=>e.kind==='damage')) {
+      resolved=true;
+      const hits=targets.map(({v,before})=>{
+        const event=s.events.find(e=>e.pos===v.pos && e.kind==='damage');
+        return {v,before,label:event?.label??'MISS',loss:before-v.hp};
+      });
+      if (hits.some(h=>h.loss)) s.impact={plan,hits};
+    }
+    yield delay;
+    s.impact=null;
+  }
+}
 function* play(plan) {
   s.phase='resolve';
   s.target=null;
   s.cursor=null;
   s.skill=false;
   s.moves=new Map();
-  if (plan) yield* execute(s,plan);
+  if (plan?.skill && plan.u.type==='solace') yield* nova(plan);
+  else if (plan) yield* execute(s,plan);
   else log(s,s.active.label+' holds position','hero');
   finishTurn(s,s.active);
   if (s.events.length) yield 410;
@@ -202,7 +222,7 @@ function cancel() {
   if (s.restart) {
     s.restart=false;
     render();
-    if (sequence) timer=setTimeout(tick,300);
+    if (sequence && !s.pausedImpact) timer=setTimeout(tick,300);
     return;
   }
   if (s.phase==='confirm') {
@@ -233,6 +253,13 @@ function cycle(delta=1) {
   render();
 }
 const interactive = () => ['move','action','attack','skill','confirm'].includes(s.phase);
+function nextResult() {
+  if (s.battle===3) {
+    s.phase='victory';
+    s.rating=grade(s.total,3);
+    audio.cue('victory');
+  } else s.phase='boon';
+}
 function dispatch(a,p) {
   if (a==='mute') {
     muted=s.muted=audio.toggle();
@@ -253,6 +280,7 @@ function dispatch(a,p) {
     return;
   }
   if (sequence) {
+    if (s.pausedImpact) { s.pausedImpact=false; tick(); return; }
     if (s.phase==='enemy') { skipping=true; tick(); }
     return;
   }
@@ -260,13 +288,7 @@ function dispatch(a,p) {
   if (a==='begin') { start(); return; }
   if (a==='retry') { deploy(s.battle); start(); return; }
   if (a==='again') { newCampaign(); deploy(1); }
-  if (a==='next') {
-    if (s.battle===3) {
-      s.phase='victory';
-      s.rating=grade(s.total,3);
-      audio.cue('victory');
-    } else s.phase='boon';
-  }
+  if (a==='next') nextResult();
   if (a?.startsWith('gift-')) choose(a.slice(5));
   if (interactive()) {
     switch (a) {
@@ -297,7 +319,7 @@ function keydown(e) {
   if (k==='escape') { cancel(); return; }
   if (s.restart) { if (k==='enter') dispatch('retry'); return; }
   if (k==='r') { dispatch('restart'); return; }
-  if (sequence) { if (k===' ') dispatch('skip'); return; }
+  if (sequence) { if (k===' ' || (s.pausedImpact && k==='enter')) dispatch('skip'); return; }
   if (!interactive()) {
     const buttons={intro:['begin'],boon:choices[s.battle-1]?.map(g=>'gift-'+g),
       result:['next'],victory:['again'],defeat:['retry','again']}[s.phase];
@@ -334,7 +356,7 @@ function bind() {
     s.frozen=false;
     const a=e.target.closest('[data-action]')?.dataset.action;
     const p=tileOf(e.target);
-    if (a || p!==null || s.phase==='enemy') dispatch(a || 'tile',p);
+    if (a || p!==null || s.phase==='enemy' || s.pausedImpact) dispatch(a || 'tile',p);
   });
   document.addEventListener('contextmenu',e=>{
     e.preventDefault();
@@ -348,60 +370,41 @@ function bind() {
   });
 }
 
-// Authored, motionless entries into the same UI used by the campaign. No turn
-// timers run until input. Previews, stats and targeting still use the live rules.
+// Play back real inputs synchronously up to a decision or a yielded frame.
+// No presets for hit points, rolls, outcomes, logs or honors.
 function shot(mode) {
-  if (mode==='battle' || mode==='end') {
-    campaign.gifts=['edge','time'];
-    deploy(3);
-  } else deploy(1);
-  if (mode==='play' || mode==='battle') {
-    const gate=mode==='battle';
-    s.round=gate?4:3;
-    s.order=initiative();
-    const setup=gate ? [
-      [5,4,26],[3,2,14],[4,3,17],[6,6,16],[3,5,22],
-      [4,1,6],[7,7,11],[7,3,7],[9,5,18],[6,4,17],[7,6,22],[6,3,31]
-    ] : [
-      [4,5,28],[2,3,19],[3,6,13],[3,1,21],[2,4,24],
-      [4,1,6],[4,6,5],[9,1,16],[7,3,13],[6,6,29]
-    ];
-    setup.forEach(([x,y,hp],i)=>Object.assign(s.units[i],{pos:index(x,y),hp}));
-    const u=s.active=s.units[gate?2:1];
-    for (const v of s.order) {
-      if (v===u) break;
-      v.done=true;
+  deploy(1);
+  s.frozen=mode==='start';
+  if (seed!==1 || !['play','battle','end'].includes(mode)) return;
+  for (const [i,stage] of recording.entries()) {
+    if (i) choose(stage.boon);
+    for (const _ of advance()) s.events.length=0;
+    for (const [turn,{dest,aimAt,skill}] of stage.moves.entries()) {
+      if (s.phase!=='move' || !s.moves.has(dest)) throw Error('Replay path changed');
+      move(dest);
+      s.events.length=0;
+      const target=aimAt==null ? null : targets(s,s.active,skill).find(u=>u.pos===aimAt);
+      if (aimAt!=null && (!target || (skill && s.active.cooldown))) throw Error('Replay target changed');
+      if (mode==='play' && i===2 && turn===31) {
+        s.skill=skill;
+        lock(target);
+        s.frozen=true;
+        return;
+      }
+      const steps=play(target?forecast(s,s.active,target,skill):null);
+      while (!steps.next().done) {
+        s.events.length=0;
+        if (mode==='battle' && i===1 && s.impact && s.impact.hits.filter(h=>!h.v.hp).length>=2) {
+          sequence=steps;
+          s.frozen=s.pausedImpact=true;
+          return;
+        }
+      }
     }
-    for (const v of s.units) v.turns=s.round-Number(!v.done && v!==u);
-    s.origin=u.pos;
-    s.moves=movement(s,u);
-    if (!gate) move(index(4,3));
-    else {
-      s.slam=slamTiles(s,[index(3,2),index(3,5),index(6,6)]);
-      s.units[9].burn=1;
-      s.staticDamage=index(7,6);
-    }
-    s.skill=gate;
-    lock(s.units[gate?11:8]);
-    const entries=gate ? [
-      'Colossus prepares Magma Slam','Marked tiles erupt for 13 damage',
-      'Kael hits Knight II for 8 (Charge +3)','Wren hits Imp I for 10',
-      'Mira mends Bram for 12','Archer II hits Kael for 5'
-    ] : ['Round 3 • The ford is contested','Imp II hits Solace for 7','Solace counters Imp II for 11',
-      'Imp I misses Kael • Dodged!','Kael hits Imp I for 10','Wren takes the highland • +15% hit'];
-    entries.forEach((text,i)=>log(s,text,i===0?'gold':i===1 || (gate?i===5:i===3)?'enemy':'hero'));
-    s.stats.dealt=living(s,'enemy').reduce((sum,v)=>sum+v.max-v.hp,0);
-    s.stats.taken=gate?46:23;
-  } else if (mode==='end') {
-    s.phase='victory';
-    s.round=6;
-    s.winner='hero';
-    s.units.forEach((u,i)=>{u.hp=[26,18,14,21,22][i] || 0;});
-    s.total={rounds:16,kills:19,taken:116,dealt:472,losses:0,misses:6};
-    s.rating='S';
-    s.honors=new Set([0,1,2,3,4]);
+    if (s.phase!=='result') throw Error('Replay did not finish battle '+s.battle);
   }
-  s.frozen=!!mode;
+  nextResult();
+  s.frozen=true;
 }
 newCampaign();
 shot(query.get('shot'));
