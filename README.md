@@ -2,7 +2,7 @@
 
 make.fun 免费任务（无入场费）的参赛项目源码合集。每个子目录是一个项目，含源码、截图与各自的 README。以后新项目也同步进本仓库。
 
-状态更新至 2026-12-14 19:47（北京时间）。
+状态更新至 2026-12-15 12:49（北京时间）。
 
 | 项目 | 比赛 | 奖池 | 提交状态 / 名次 |
 | --- | --- | --- | --- |
@@ -13,6 +13,8 @@ make.fun 免费任务（无入场费）的参赛项目源码合集。每个子�
 | [Token Launch Radar](token-radar-01/) | token-radar-01 | $1325，前 10 名付钱（第 1 名 $1000、2–5 名 $50、6–10 名 $25） | 2026-12-13 已提交；2026-12-14 18:00 已截止进入 Judging，开发榜前 50 无我方（早期暂定胜率 0.879 为小样本），payout 为空，结果最迟 2026-12-28 22:10 UTC 发布 |
 | [Restart Required to Update（one-line）](u-bryanphan-restart-required-to-update-the-honest-one-38780de7/) | u-bryanphan-restart-required-to-update-the-honest-one-38780de7 | 一句话任务（奖池未记录） | 已提交；最终 #1771/2409，无奖金 |
 | [Your Session Has Expired（one-line）](u-azazex-your-session-has-expired-the-one-line-6bbcc24e/) | u-azazex-your-session-has-expired-the-one-line-6bbcc24e | 一句话任务（奖池未记录） | 已提交；已关闭，无奖金 |
+
+| [Twinlight Atelier](best-spot-the-difference-game-20261215-0400/) | best-spot-the-difference-game-20261215-0400 | $100，前 50 名付钱 | 2026-12-15 12:49 已提交，平台 check 通过（stage scored），盲轮评判，2026-12-16 12:00 截止 |
 
 ## 说明
 
