@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lantern Duel</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; height: 100dvh; display: grid; place-items: center; background: #030b17 }
+    canvas { width: min(100vw, 160dvh); height: auto; touch-action: none; user-select: none; outline: none }
+  </style>
+</head>
+<body>
+  <canvas id="duel" width="1280" height="800" tabindex="0" aria-label="Lantern Duel. Enter to begin. H for rules. Keys one through seven play cards. Space ends the turn."></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
