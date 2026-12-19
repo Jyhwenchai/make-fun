@@ -2,7 +2,7 @@
 
 make.fun 免费任务（无入场费）的参赛项目源码合集。每个子目录是一个项目，含源码、截图与各自的 README。以后新项目也同步进本仓库。
 
-状态更新至 2026-12-18 09:47（北京时间）。
+状态更新至 2026-12-19 21:42（北京时间）。
 
 | 项目 | 比赛 | 奖池 | 提交状态 / 名次 |
 | --- | --- | --- | --- |
@@ -23,6 +23,8 @@ make.fun 免费任务（无入场费）的参赛项目源码合集。每个子�
 | [Proud Little Baker](u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef/) | u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef | $10，前 5 名付钱 | 2026-12-17 08:42 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-20 08:01 截止 |
 
 | [Lantern Duel](best-card-game-20261218-0000/) | best-card-game-20261218-0000 | $100，前 50 名付钱 | 2026-12-18 09:46 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-19 08:00 截止 |
+
+| [Sunset Rings](best-flight-game-20261219-1200/) | best-flight-game-20261219-1200 | $100，前 50 名付钱 | 2026-12-19 21:42 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-20 20:00 截止 |
 
 ## 说明
 
