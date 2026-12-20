@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Alpine Post · Glacier Mail Run</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #07192b; height: 100dvh; display: grid; place-items: center }
+    canvas { display: block; width: min(100vw, 160vh); height: auto; touch-action: none; user-select: none }
+    canvas:focus { outline: none }
+  </style>
+</head>
+<body>
+  <canvas id="flight" width="1280" height="800" tabindex="0" aria-label="Alpine Post. Enter to fly, H for flight controls, M to mute."></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
