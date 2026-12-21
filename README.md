@@ -34,3 +34,5 @@ make.fun 免费任务（无入场费）的参赛项目源码合集。每个子�
 - 本仓库只收源码、截图与 README，不含提交凭据、会话记录与本地配置。
 
 | [Northstar Momentum](predicted-crypto-race-02/) | predicted-crypto-race-02 | $100，前 25 名付钱（须 MPPM>0） | 2026-12-22 07:13 已提交，check 16 过 0 败；predicted.gg 模拟盘单笔波段机器人运行中，窗口至 12-23 05:15 |
+
+| [The Thirteenth Chime](best-escape-room-game-20261221-1600/) | best-escape-room-game-20261221-1600 | $100，前 50 名付钱 | 2026-12-22 07:38 已提交，check 17 过 0 败，盲轮评判，2026-12-23 00:00 截止 |
