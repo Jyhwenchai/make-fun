@@ -32,3 +32,5 @@ make.fun 免费任务（无入场费）的参赛项目源码合集。每个子�
 
 - 游戏类项目在各自目录运行 `node serve.ts` 后打开 `http://localhost:8080/` 即可本地试玩（细节见各项目 README）。
 - 本仓库只收源码、截图与 README，不含提交凭据、会话记录与本地配置。
+
+| [Northstar Momentum](predicted-crypto-race-02/) | predicted-crypto-race-02 | $100，前 25 名付钱（须 MPPM>0） | 2026-12-22 07:13 已提交，check 16 过 0 败；predicted.gg 模拟盘单笔波段机器人运行中，窗口至 12-23 05:15 |
