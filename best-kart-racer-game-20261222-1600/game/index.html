@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#170f2b">
+  <title>Dune Dash GP • Sundown Circuit</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; height: 100dvh; display: grid; place-items: center; background: #120d23; overflow: hidden }
+    canvas { width: min(100vw, 160dvh); height: auto; aspect-ratio: 8 / 5; touch-action: none; user-select: none }
+    output { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="800" aria-label="Dune Dash GP. Enter to race, H for controls, M for sound."></canvas>
+  <output aria-live="polite"></output>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
