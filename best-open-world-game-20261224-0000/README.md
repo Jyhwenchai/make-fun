@@ -1,5 +1,7 @@
 # Emberfall Vale
 
+一款开源的浏览器开放世界小游戏：在黄昏山谷中自由探索，点亮五座灯塔并赶在夜幕降临前返回村庄。本项目以 MIT 许可证开源（见 [LICENSE](LICENSE)），欢迎学习、使用、修改与二次开发。
+
 运行 `node serve.ts` 后打开 [本地游戏](http://localhost:8080/)。开发服务器和打包脚本使用能直接运行 TypeScript 的 Node.js。游戏本身是 `game/` 下的静态文件，用浏览器加载同目录资源即可。没有构建步骤、远程资源或运行时依赖。
 
 ## 玩法
@@ -33,7 +35,7 @@
 | `game/src/ui.js`、`menus.js`、`hud.js`、`minimap.js` | 按钮、结算、计数与大小地图 |
 | `game/assets/`、[ART.md](ART.md) | 四张原创 PNG 图集与背景，附内置 image_gen 提示词 |
 | `game/src/shots.js`、`shots.json`、`screenshots/` | 游戏定格状态、查询参数和四张 JPEG |
-| `main.ts`、`vendor/makefun-game.ts` | 复制静态文件和截图，使用原始打包库生成 dossier |
+| `main.ts`、`vendor/` | 本地打包与截图辅助脚本 |
 
 ## 验证
 
@@ -41,8 +43,11 @@
 - `node tests/audio.test.mjs` 用模拟 AudioContext 检查首次启动、各事件的调度和静音。
 - `node tests/entry.mjs` 用 Node Canvas 和模拟 DOM 事件驱动实际入口完成整局。
 - `node tests/capture.mjs` 按 `shots.json` 用同一渲染器生成四张 JPEG。后两项需要本机已有的 `canvas` 模块，也可用 `VALE_CANVAS` 指定模块路径。
-- `MAKEFUN_OUTPUT_DIR=/tmp/emberfall-output node main.ts` 将游戏、截图和 dossier 写到本地目录。
 
 浏览器也能直接打开 `?shot=cover&seed=1`、`?shot=start&seed=1`、`?shot=night&seed=1` 和 `?shot=end&seed=1`。等待画布的 `data-ready` 变为 `true` 后即可截图。
 
 背景使用实时合成的风声、湖水、火焰与夜虫。脚步、拾取、钟声、狼嚎、受伤和胜利号角均由 WebAudio 合成。当前离线包未包含单独的音乐曲目。
+
+## 开源许可
+
+本项目为开源项目，采用 [MIT License](LICENSE)。你可以在保留版权与许可声明的前提下自由使用、复制、修改、合并、发布与分发本项目的代码和素材。

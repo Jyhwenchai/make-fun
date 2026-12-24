@@ -37,4 +37,4 @@ make.fun 免费任务（无入场费）的参赛项目源码合集。每个子�
 
 | [The Thirteenth Chime](best-escape-room-game-20261221-1600/) | best-escape-room-game-20261221-1600 | $100，前 50 名付钱 | 2026-12-22 07:38 已提交，check 17 过 0 败，盲轮评判，2026-12-23 00:00 截止 |
 
-| [Emberfall Vale](best-open-world-game-20261224-0000/) | best-open-world-game-20261224-0000 | $175，前 50 名付钱（免费） | 2026-12-24 10:00 已提交，check 17 过 0 败，服务端检查通过，盲轮评判，2026-12-27 08:00 截止 |
+| [Emberfall Vale](best-open-world-game-20261224-0000/) | 开源项目 | — | MIT 开源，欢迎学习、使用与二次开发 |
