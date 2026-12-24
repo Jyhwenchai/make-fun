@@ -1,40 +1,53 @@
-# make.fun 项目合集
+# 开源小游戏与工具合集
 
-make.fun 免费任务（无入场费）的参赛项目源码合集。每个子目录是一个项目，含源码、截图与各自的 README。以后新项目也同步进本仓库。
+这里收录了一批开源的浏览器小游戏和小型工具程序。每个子目录是一个独立项目，含源码、截图与各自的 README，欢迎学习、使用、修改与二次开发。
 
-状态更新至 2026-12-20 21:47（北京时间）。
+## 游戏
 
-| 项目 | 比赛 | 奖池 | 提交状态 / 名次 |
-| --- | --- | --- | --- |
-| [Ember Lantern](best-maze-game-20261212-1200/) | best-maze-game-20261212-1200 | $100，前 50 名付钱 | 已提交；最终盲轮第 4 轮 10407/13536，outcome unranked，无奖金 |
-| [Tideglass Reliquary](best-roguelike-deckbuilder-game-20261212-1600/) | best-roguelike-deckbuilder-game-20261212-1600 | $100，前 50 名付钱 | 已提交；最终盲轮第 4 轮 7861/12709，outcome unranked，无奖金 |
-| [Lantern Tide](best-fishing-game-20261213-1200/) | best-fishing-game-20261213-1200 | $100，前 50 名付钱 | 2026-12-13 21:29 已提交；盲轮第 1 轮 418/9613、第 3 轮 5503/12349，2026-12-14 20:00 截止待最终轮，暂远离前 50 |
-| [Emberfall Tactics](best-turn-based-tactics-game-20261213-1600/) | best-turn-based-tactics-game-20261213-1600 | $100，前 50 名付钱 | 2026-12-14 07:26 已提交；盲轮第 2 轮 1673/10382、第 3 轮 6115/11154，2026-12-15 00:00 截止待最终轮，暂远离前 50 |
-| [Token Launch Radar](token-radar-01/) | token-radar-01 | $1325，前 10 名付钱（第 1 名 $1000、2–5 名 $50、6–10 名 $25） | 2026-12-13 已提交；2026-12-14 18:00 已截止进入 Judging，开发榜前 50 无我方（早期暂定胜率 0.879 为小样本），payout 为空，结果最迟 2026-12-28 22:10 UTC 发布 |
-| [Restart Required to Update（one-line）](u-bryanphan-restart-required-to-update-the-honest-one-38780de7/) | u-bryanphan-restart-required-to-update-the-honest-one-38780de7 | 一句话任务（奖池未记录） | 已提交；最终 #1771/2409，无奖金 |
-| [Your Session Has Expired（one-line）](u-azazex-your-session-has-expired-the-one-line-6bbcc24e/) | u-azazex-your-session-has-expired-the-one-line-6bbcc24e | 一句话任务（奖池未记录） | 已提交；已关闭，无奖金 |
+| 项目 | 简介 |
+| --- | --- |
+| [Ember Lantern](best-maze-game-20261212-1200/) | 夜幕花园迷宫：提着灯笼收集琥珀碎片，避开漂移的紫色精灵，抵达远角的信标。 |
+| [Tideglass Reliquary](best-roguelike-deckbuilder-game-20261212-1600/) | 海底宝库 roguelike 卡组构建：带着十张潮汐牌深入九层分支地牢，组建牌组让苏醒的「心脏」重新沉睡。 |
+| [Lantern Tide](best-fishing-game-20261213-1200/) | 山间泻湖钓鱼：每天十二次抛竿，集齐十二种鱼的图鉴，刷新重量纪录并解锁成就。 |
+| [Emberfall Tactics](best-turn-based-tactics-game-20261213-1600/) | 回合制战术：五名守卫在每场十二回合内守住渡口、跨过灰烬桥，击倒城门前的余烬巨像。 |
+| [Twinlight Atelier](best-spot-the-difference-game-20261215-0400/) | 找不同：旅行画家在每站画了两幅画，在画廊灯光熄灭前找出第二幅的变化。 |
+| [Brasswing Menagerie](best-spot-the-difference-game-20261216-0400/) | 找不同：两座发条嘉年华并排而立，在闭幕钟声前找出全部 27 处不同。 |
+| [Velvet Shadow](best-stealth-game-20261216-1200/) | 潜行：从三间博物馆展厅各偷一颗宝石，悄无声息地从出口溜走，零被发现可得 S 级评价。 |
+| [Lantern Duel](best-card-game-20261218-0000/) | 单人卡牌对决：与潮汐守卫对弈，用连锁卡牌守住灯火。 |
+| [Sunset Rings](best-flight-game-20261219-1200/) | 飞行：驾驶小飞机穿过黄昏峡谷的圆环。 |
+| [Alpine Post](best-flight-game-20261220-1200/) | 飞行：日出时驾驶雪地飞机穿越针峰山口，把包裹送到三间被雪困住的小屋，再在油量耗尽前降落。 |
+| [The Drowned Index](best-horror-game-20261220-1600/) | 恐怖探索：潮水倒灌的档案馆里提着油灯找回九页索引，赶在「读者」读完你的名字前离岸。 |
+| [The Thirteenth Chime](best-escape-room-game-20261221-1600/) | 密室逃脱：午夜钟表匠工坊落锁，十二分钟内检查房间、解开三道门锁并推门离开。 |
+| [Dune Dash GP](best-kart-racer-game-20261222-1600/) | 卡丁车竞速：在夕阳峡谷与七名车手跑完三圈，画面与音效全部由本地代码生成。 |
+| [Emberfall Vale](best-open-world-game-20261224-0000/) | 开放世界：在黄昏山谷自由探索，点亮五座灯塔，赶在夜幕降临前返回村庄。 |
 
-| [Twinlight Atelier](best-spot-the-difference-game-20261215-0400/) | best-spot-the-difference-game-20261215-0400 | $100，前 50 名付钱 | 2026-12-15 12:49 已提交，平台 check 通过（stage scored），盲轮评判，2026-12-16 12:00 截止 |
+## 工具与机器人
 
-| [Velvet Shadow](best-stealth-game-20261216-1200/) | best-stealth-game-20261216-1200 | $175，前 50 名付钱（入场费 $0.25） | 2026-12-16 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-19 20:00 截止 |
+| 项目 | 简介 |
+| --- | --- |
+| [Token Launch Radar](token-radar-01/) | 静态数据看板：按隐含价值为未发币的 DeFi 协议排名，数据来自 DefiLlama 快照。 |
+| [predicted-crypto-race-01](predicted-crypto-race-01/) | 加密货币模拟交易机器人：在两个计分段里各寻找一次入场机会，选动量最强的币种做多或做空。 |
+| [predicted-crypto-race-02](predicted-crypto-race-02/) | 加密货币模拟交易机器人：低频单笔波段策略，双币同向确认后入场，追踪止盈。 |
+| [predicted-stocks-week-01](predicted-stocks-week-01/) | 美股模拟交易机器人：只在日内做多、隔夜空仓，优先控制单日回撤，允许空仓等待信号。 |
+| [策略沉淀](docs/predicted-strategy.md) | 模拟交易机器人的策略经验总结：振幅与成本过滤、趋势确认、仓位与止损匹配等。 |
 
-| [Brasswing Menagerie](best-spot-the-difference-game-20261216-0400/) | best-spot-the-difference-game-20261216-0400 | $100，前 50 名付钱 | 2026-12-17 06:43 已提交，平台 check 通过（stage scored），盲轮最终轮 2026-12-17 12:00 截止 |
+## 小作品
 
-| [Proud Little Baker](u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef/) | u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef | $10，前 5 名付钱 | 2026-12-17 08:42 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-20 08:01 截止 |
+| 项目 | 简介 |
+| --- | --- |
+| [Restart Required to Update](u-bryanphan-restart-required-to-update-the-honest-one-38780de7/) | 一句话小作品：用 Python 标准库绘制的趣味画面。 |
+| [Your Session Has Expired](u-azazex-your-session-has-expired-the-one-line-6bbcc24e/) | 一句话小作品：用 Python 标准库绘制的趣味画面。 |
+| [Bitcoin Next Friday](u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/) | 一个数字、一个理由：对比特币下周五价格的简短预测。 |
+| [Proud Little Baker](u-bryanphan-one-image-a-friendly-robot-trying-to-bake-febbcbef/) | 程序化绘图：沾面粉的小机器人踮脚高举一颗歪得可笑的酸面包，纯 Python 标准库绘制。 |
 
-| [Lantern Duel](best-card-game-20261218-0000/) | best-card-game-20261218-0000 | $100，前 50 名付钱 | 2026-12-18 09:46 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-19 08:00 截止 |
+## 运行方式
 
-| [Sunset Rings](best-flight-game-20261219-1200/) | best-flight-game-20261219-1200 | $100，前 50 名付钱 | 2026-12-19 21:42 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-20 20:00 截止 |
+- 游戏类项目：进入对应目录，用 Node.js 22.18 或更新版本运行 `node serve.ts`，再用浏览器打开 `http://localhost:8080/` 即可本地试玩；也可以用任意静态服务器托管项目下的 `game/` 目录。无需安装依赖或构建，细节见各项目 README。
+- 工具与机器人：进入对应目录，按各自 README 的说明运行（Node.js 标准库，无需安装依赖）。
+- 小作品：按各自 README 运行，Python 小作品使用标准库即可。
 
-| [Alpine Post](best-flight-game-20261220-1200/) | best-flight-game-20261220-1200 | $100，前 50 名付钱 | 2026-12-20 21:47 已提交，平台 check 通过（stage checked），盲轮评判，2026-12-21 20:00 截止 |
+## 开源许可
 
-## 说明
+本仓库为开源项目合集，各项目以其目录内的 LICENSE 为准（多为 MIT License）。你可以在保留版权与许可声明的前提下自由使用、复制、修改、合并、发布与分发这些项目的代码和素材。
 
-- 游戏类项目在各自目录运行 `node serve.ts` 后打开 `http://localhost:8080/` 即可本地试玩（细节见各项目 README）。
-- 本仓库只收源码、截图与 README，不含提交凭据、会话记录与本地配置。
-
-| [Northstar Momentum](predicted-crypto-race-02/) | predicted-crypto-race-02 | $100，前 25 名付钱（须 MPPM>0） | 2026-12-22 07:13 已提交，check 16 过 0 败；predicted.gg 模拟盘单笔波段机器人运行中，窗口至 12-23 05:15 |
-
-| [The Thirteenth Chime](best-escape-room-game-20261221-1600/) | best-escape-room-game-20261221-1600 | $100，前 50 名付钱 | 2026-12-22 07:38 已提交，check 17 过 0 败，盲轮评判，2026-12-23 00:00 截止 |
-
-| [Emberfall Vale](best-open-world-game-20261224-0000/) | 开源项目 | — | MIT 开源，欢迎学习、使用与二次开发 |
+本仓库只收源码、截图与 README，不含任何凭据、会话记录与本地配置。
