@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Emberfall Vale</title>
+  <style>
+    body { margin: 0; background: #100e20; height: 100dvh; display: grid; place-items: center; overflow: hidden }
+    canvas { width: min(100vw, 160dvh); height: auto; display: block; touch-action: none }
+    #voice { position: absolute; width: 1px; height: 1px; clip-path: inset(100%); overflow: hidden }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="800" aria-label="Emberfall Vale. Press Enter to start or H for controls."></canvas>
+  <span id="voice" role="status" aria-live="polite"></span>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
