@@ -97,7 +97,7 @@ function medallion(c,x,y,grade) {
     c.save()
     c.translate(x,y)
     c.rotate(a)
-    polygon(c,[-4,-76,0,-(i%5===0?126:100),4,-76],i%5===0?GOLD:'#a35b32')
+    polygon(c,[-4,-76,0,-(i%5===0?108:92),4,-76],i%5===0?GOLD:'#a35b32')
     c.restore()
   }
   for (const side of [1,-1]) {
@@ -127,28 +127,30 @@ function results(c,art,g,boxes,hover) {
   tracked(c,won?'JOURNEY COMPLETE':'JOURNEY ENDED',640,96,16,GOLD,4)
   label(c,won?'Vale Restored':g.reason,640,153,won?55:38,CREAM,'center',SERIF)
   if (won) {
-    medallion(c,640,298,g.grade)
-    tracked(c,'RANK',640,430,15,GOLD,4)
+    medallion(c,640,266,g.grade)
+    tracked(c,'RANK',640,391,14,GOLD,3)
   } else {
     glow(c,640,306,147,'255,71,20',.29)
     sprite(c,art,g.player.health===0?'charge':'back',640,405,202)
   }
-  divider(c,640,462,505)
+  tracked(c,'TOTAL SCORE',640,433,13,GOLD,2)
+  label(c,g.score.toLocaleString('en-US'),640,478,43,gradient(c,452,500,'#fffbd2','#ffdc78','#f7a242'),'center',SERIF,'bold',4)
+  divider(c,640,515,505)
   const columns = [
     [461,'TIME',clockText(g.elapsed)],
     [640,'BEACONS',g.quest.lit.size+' / 5'],
     [817,'STARDUST',g.quest.badges.size+' / 12']
   ]
   for (const [x,k,v] of columns) {
-    tracked(c,k,x,502,14,GOLD,1.8)
-    label(c,v,x,547,35,CREAM,'center',SERIF)
+    tracked(c,k,x,549,12,GOLD,1.5)
+    label(c,v,x,585,27,CREAM,'center',SERIF)
   }
-  sprite(c,art,'star',748,513,23)
-  sprite(c,art,'fire',576,514,26)
-  divider(c,640,590,507)
-  button(c,boxes,hover,'start','PLAY AGAIN',438,619,404,62,true)
-  label(c,'Esc   ·   Title screen',640,715,16,hover==='back'?GOLD:CREAM)
-  hit(boxes,'back',500,693,280,41)
+  sprite(c,art,'star',748,560,18)
+  sprite(c,art,'fire',576,560,20)
+  divider(c,640,619,507)
+  button(c,boxes,hover,'start','PLAY AGAIN',438,640,404,58,true)
+  label(c,'Esc   ·   Title screen',640,718,15,hover==='back'?GOLD:CREAM)
+  hit(boxes,'back',500,698,280,41)
 }
 
 export function menus(c,art,g,boxes,hover) {

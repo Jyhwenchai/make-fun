@@ -53,6 +53,7 @@ export function collect(game) {
   STARS.forEach((s, i) => {
     if (q.badges.has(i) || distance(p, s) > 56) return
     q.badges.add(i)
+    game.score += 500
     p.energy = 100
     p.tired = false
     game.events.push('star')
@@ -83,11 +84,15 @@ export function interact(game) {
     q.lit.add(action.i)
     q.carried.delete(action.i)
     game.flash = { id: action.i, age: 0 }
+    game.banner = { lit: q.lit.size, age: 0 }
+    game.score += 2500
+    game.scorePopup = { value: 2500, x: game.player.x, y: game.player.y, age: 0 }
     game.player.energy = 100
     game.player.tired = false
     game.events.push('light')
     suggestTarget(game)
-    toast(game, q.target < 0 ? 'All beacons lit! Return home' : TOWERS[action.i].name + ' ignited', 'fire')
+    if (q.target < 0) toast(game, 'All beacons lit! Return home', 'fire')
+    else game.notice = null
   } else {
     q.target = action.i
     toast(game, 'Find the matching ember', 'fire')

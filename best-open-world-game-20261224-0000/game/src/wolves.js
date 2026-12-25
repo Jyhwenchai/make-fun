@@ -14,7 +14,7 @@ export function packSize(game) {
 }
 
 export function wolfAt(x, y, index) {
-  return { x, y, phase: index*1.6, facing: 1, windup: 0, lunge: 0, cooldown: 0, dx: 0, dy: 0 }
+  return { x, y, phase: index*1.6, facing: 1, windup: 0, lunge: 0, cooldown: 0, fleeing: false, dx: 0, dy: 0 }
 }
 
 function spawn(game) {
@@ -59,6 +59,7 @@ export function updatePack(game, dt) {
     w.phase += dt*speed*.067
     const flee = i >= count || nearHearth(p) || p.ward || w.cooldown > .72 ||
       (game.flash && game.flash.age >= .42 && game.flash.age < 1.08)
+    w.fleeing = !!flee
     if (flee) {
       w.windup = w.lunge = 0
       moveBody(w, -dx*speed*dt, -dy*speed*dt)

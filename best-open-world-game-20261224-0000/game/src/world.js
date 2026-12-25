@@ -9,7 +9,8 @@ export function newGame(seed = 1, mode = 'title') {
   return {
     seed, rng: randomStream(seed), mode, muted: false, previous: '', elapsed: 0, time: 0,
     player, camera: { x: player.x, y: player.y }, quest: newQuest(), wolves: [], events: [],
-    dust: [], spawnIn: 0, howlIn: 0, flash: null, notice: null, pickup: null, reason: '', grade: ''
+    dust: [], spawnIn: 0, howlIn: 0, flash: null, banner: null, scorePopup: null,
+    score: 0, notice: null, pickup: null, reason: '', grade: ''
   }
 }
 
@@ -51,6 +52,8 @@ export function advance(game, input, dt) {
   game.elapsed += dt
   if (game.notice && (game.notice.time -= dt) <= 0) game.notice = null
   if (game.flash && (game.flash.age += dt) >= 2.1) game.flash = null
+  if (game.banner && (game.banner.age += dt) >= 2.8) game.banner = null
+  if (game.scorePopup && (game.scorePopup.age += dt) >= 1.45) game.scorePopup = null
   if (game.pickup && (game.pickup.age += dt) >= .72) game.pickup = null
   game.dust = game.dust.filter(d => (d.life -= dt) > 0)
   updatePlayer(game, input, dt)

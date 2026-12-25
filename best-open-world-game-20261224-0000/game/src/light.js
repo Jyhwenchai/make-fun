@@ -67,7 +67,7 @@ function beam(c,x,y,scale,lit,burst,time) {
   const width = (lit ? 13 : 4)*scale * (1 + burst*1.7)
   c.save()
   c.globalCompositeOperation = 'lighter'
-  c.globalAlpha = lit ? .98 : .48
+  c.globalAlpha = lit ? .74+burst*.25 : .48
   const tint = lit ? '#ff9319' : '#83ceff'
   const halo = c.createLinearGradient(x-width*3.7,0,x+width*3.7,0)
   halo.addColorStop(0,tint+'00')
@@ -93,7 +93,11 @@ export function lightPillars(c, items, game) {
   for (const f of items) {
     if (f.key !== 'tower') continue
     const burst = game.flash?.id === f.i ? Math.max(0,1-game.flash.age/2) : 0
-    beam(c,f.sx,f.sy-f.size*.91,f.size/285,f.lit,burst,game.time)
+    const gap = Math.abs(f.i-(game.flash?.id ?? f.i))
+    const chain = f.lit && game.flash
+      ? Math.max(0,1-Math.abs(game.flash.age-gap*.17)/.52)
+      : 0
+    beam(c,f.sx,f.sy-f.size*.91,f.size/285,f.lit,Math.max(burst,chain),game.time)
   }
 }
 

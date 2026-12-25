@@ -70,7 +70,7 @@ function hero(c, art, f, t, night) {
 function wolf(c,art,w,g) {
   const front = g.player.y-w.y>55 && Math.abs(g.player.x-w.x)<76
   const leap = w.lunge>0 || Math.cos(w.phase)>.08
-  const key = front?'charge':leap?'pounce':'chase'
+  const key = w.fleeing?'chase':front?'charge':leap?'pounce':'chase'
   const h = w.size*(front ? 1.18 : leap ? .9 : 1)*(w.windup ? .84 : 1)
   const wid = w.size*(front?1.02:1.57)
   const flip = w.facing>0
@@ -188,6 +188,14 @@ export function scene(c, env, g) {
   const { art, ground, scenery } = env
   const v = viewFor(g)
   const night = v.title ? 0 : nightLevel(g)
+  const impact = g.flash ? Math.max(0,1-g.flash.age/2.1) : 0
+  const zoom = 1 + impact*.34
+  c.save()
+  if (zoom>1.001) {
+    c.translate(WIDTH/2,v.focus)
+    c.scale(zoom,zoom)
+    c.translate(-WIDTH/2,-v.focus)
+  }
   const p = v.project(g.player)
   const list = depthList(g,v,scenery)
   c.imageSmoothingEnabled = false
@@ -244,6 +252,7 @@ export function scene(c, env, g) {
     c.globalAlpha = g.player.hurt>1 ? .8 : .48
     c.drawImage(env.masks.danger,0,0)
   }
+  c.restore()
   c.restore()
   return v
 }

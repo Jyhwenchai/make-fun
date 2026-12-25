@@ -8,58 +8,52 @@ import { GOLD, CREAM, BRASS, SERIF, SANS, panel, label, tracked, iconButton, key
 
 function questPanel(c,art,g) {
   const lit = g.quest.lit.size, obj = objective(g)
-  panel(c,24,24,263,160)
-  glow(c,86,75,62,'249,104,10',.3)
-  sprite(c,art,'tower',83,133,88)
-  if (lit) {
-    glow(c,83,54,41,'255,126,0',.72)
-    sprite(c,art,'fire',83,55,40)
-  }
-  tracked(c,'BEACONS LIT',190,51,16,GOLD,1.55)
-  const ink = gradient(c,61,123,'#ffffd7','#ffdf7f','#f9a441')
-  label(c,String(lit),151,97,78,ink,'center',SERIF,'bold',4)
-  label(c,'/',190,100,48,BRASS,'center',SERIF)
-  label(c,'5',224,102,62,CREAM,'center',SERIF)
+  panel(c,18,18,238,107,'#171426b5','#aa825d',false)
+  glow(c,52,59,38,'249,104,10',.25)
+  sprite(c,art,'tower',49,91,45)
+  if (lit) sprite(c,art,'fire',49,53,22)
+  tracked(c,'BEACONS LIT',128,38,12,GOLD,1.4)
+  label(c,lit+' / 5',142,68,34,gradient(c,51,83,'#ffffd7','#ffdf7f','#f9a441'),'center',SERIF,'bold',3)
   for (let i=0; i<5; ++i) {
-    if (i<lit) glow(c,135+i*28,136,12,'245,117,10',.74)
-    diamond(c,135+i*28,136,5.2,i<lit?'#ffcb49':'#383448',i<lit?'#ffed93':'#9e8b89',1.5)
+    if (i<lit) glow(c,199+i*10,39,7,'245,117,10',.74)
+    diamond(c,199+i*10,39,3.2,i<lit?'#ffcb49':'#383448',i<lit?'#ffed93':'#9e8b89',1)
   }
-  sprite(c,art,obj.icon,49,175,25)
-  label(c,obj.label,69,162,17,CREAM,'left')
-  label(c,Math.ceil(distance(g.player,obj.goal)/10)+' m',267,162,15,GOLD,'right')
+  sprite(c,art,obj.icon,31,108,18)
+  label(c,obj.label,45,107,13,CREAM,'left')
+  label(c,Math.ceil(distance(g.player,obj.goal)/10)+'m',246,107,12,GOLD,'right')
 }
 
 function clock(c,g,boxes,hover) {
   const night = g.elapsed>DAY*.66
-  const x=1097,y=59
-  panel(c,1051,24,204,72)
-  oval(c,x,y,24,24,night?'#323456':'#663536')
-  oval(c,x,y,24,24,'#ffdc84',1.5)
+  const x=1113,y=47
+  panel(c,1087,18,173,59,'#171426b5','#aa825d',false)
+  oval(c,x,y,18,18,night?'#323456':'#663536')
+  oval(c,x,y,18,18,'#ffdc84',1.4)
   c.beginPath()
-  c.arc(x,y,28,-Math.PI/2,TAU*(1-g.elapsed/DAY)-Math.PI/2)
+  c.arc(x,y,22,-Math.PI/2,TAU*(1-g.elapsed/DAY)-Math.PI/2)
   c.strokeStyle=night?'#8ddbf7':GOLD
-  c.lineWidth=3
+  c.lineWidth=2.5
   c.stroke()
   if (night) {
-    oval(c,x,y,15,15,'#b6eeff')
-    oval(c,x+8,y-5,13,13,'#323456')
-    glint(c,x+9,y-5,5,CREAM)
+    oval(c,x,y,11,11,'#b6eeff')
+    oval(c,x+6,y-4,9,9,'#323456')
+    glint(c,x+7,y-4,3.5,CREAM)
   } else {
-    glow(c,x,y,31,'255,133,14',.76)
+    glow(c,x,y,24,'255,133,14',.76)
     for (let i=0; i<10; i++) {
       c.save()
       c.translate(x,y)
       c.rotate(i*TAU/10)
       c.fillStyle = '#ffe096'
-      c.fillRect(-1.2,-19,2.4,5)
+      c.fillRect(-1,-15,2,4)
       c.restore()
     }
-    oval(c,x,y,11.3,11.3,'#fff4a3')
+    oval(c,x,y,8.5,8.5,'#fff4a3')
   }
-  tracked(c,night?'NIGHT':g.elapsed>DAY*.22?'DUSK':'SUNSET',1182,45,13,night?'#a9e6ff':GOLD,2.8)
-  label(c,clockText(Math.ceil(DAY-g.elapsed)),1182,72,32,g.elapsed>DAY*.8?'#ff7457':CREAM)
-  iconButton(c,boxes,hover,'mute',1179,129,g.muted)
-  iconButton(c,boxes,hover,'pause',1231,129)
+  tracked(c,night?'NIGHT':g.elapsed>DAY*.22?'DUSK':'SUNSET',1182,35,10,night?'#a9e6ff':GOLD,1.8)
+  label(c,clockText(Math.ceil(DAY-g.elapsed)),1182,57,23,g.elapsed>DAY*.8?'#ff7457':CREAM)
+  iconButton(c,boxes,hover,'mute',1208,96,g.muted)
+  iconButton(c,boxes,hover,'pause',1249,96)
 }
 
 function heart(c,x,y) {
@@ -72,8 +66,7 @@ function heart(c,x,y) {
   c.restore()
 }
 
-function meter(c,x,y,k,h,hi,mid,lo) {
-  const w=192
+function meter(c,x,y,k,h,hi,mid,lo,w=192) {
   polygon(c,[x,y-h/2,x+w,y-h/2,x+w+8,y,x+w,y+h/2,x,y+h/2],'#0f0d19','#bf8c56',1.6)
   if (k>0) {
     c.fillStyle = gradient(c,y-h*.4,y+h*.4,hi,mid,lo)
@@ -85,19 +78,17 @@ function meter(c,x,y,k,h,hi,mid,lo) {
 
 function supplies(c,art,g) {
   const p=g.player, hp=Math.ceil(p.health)
-  panel(c,24,643,304,132)
-  heart(c,58,675)
-  meter(c,85,675,p.health/100,24,'#ffb899','#f84843','#a21c34')
-  label(c,String(hp),302,676,18,hp<30?'#ff644e':CREAM)
-  polygon(c,[60,695,46,712,57,712,52,724,71,705,60,705,66,695],'#ffe770','#ec992e',1.4)
-  meter(c,85,709,p.energy/100,20,'#cbffae','#44de99','#187674')
-  label(c,String(Math.ceil(p.energy)),302,710,17,CREAM)
-  sprite(c,art,'fire',55,765,31)
-  label(c,String(g.quest.carried.size),78,749,25,CREAM,'left',SERIF)
-  label(c,'EMBER',100,750,13,GOLD,'left')
-  diamond(c,173,749,3,BRASS)
-  sprite(c,art,'star',203,764,30)
-  label(c,g.quest.badges.size+' / 12',226,750,22,CREAM,'left')
+  panel(c,18,690,250,91,'#171426b5','#aa825d',false)
+  heart(c,43,713)
+  meter(c,62,713,p.health/100,16,'#ffb899','#f84843','#a21c34',157)
+  label(c,String(hp),244,713,13,hp<30?'#ff644e':CREAM)
+  polygon(c,[43,725,35,735,42,735,39,743,51,730,44,730,48,725],'#ffe770','#ec992e',1)
+  meter(c,62,735,p.energy/100,14,'#cbffae','#44de99','#187674',157)
+  label(c,String(Math.ceil(p.energy)),244,735,12,CREAM)
+  sprite(c,art,'fire',41,775,23)
+  label(c,String(g.quest.carried.size)+' ember',59,770,13,CREAM,'left',SERIF)
+  sprite(c,art,'star',151,775,22)
+  label(c,g.quest.badges.size+' / 12',168,770,14,CREAM,'left')
 }
 
 function bearings(c,g,view) {
@@ -106,22 +97,22 @@ function bearings(c,g,view) {
   const angle = Math.atan2(dx,-dy)
   const a = view.project(target)
   const onScreen = a.z>0 && a.y<HEIGHT-70 && a.y>view.top && a.x>40 && a.x<1240
-  const w=185
+  const w=139
   const theta = Math.min(w,Math.abs(angle)/Math.PI*w)*Math.sign(angle)
   c.save()
-  c.translate(630,39)
+  c.translate(640,23)
   const shade = c.createLinearGradient(-w-40,0,w+40,0)
   shade.addColorStop(0,'#170e2600')
-  shade.addColorStop(.25,'#170e26c5')
-  shade.addColorStop(.75,'#170e26c5')
+  shade.addColorStop(.25,'#170e269d')
+  shade.addColorStop(.75,'#170e269d')
   shade.addColorStop(1,'#170e2600')
   c.fillStyle=shade
   c.fillRect(-w-40,-22,w*2+80,51)
   c.fillStyle=GOLD
-  c.fillRect(-w,10,w*2,1.5)
-  for(let i=-16;i<=16;++i) c.fillRect(i*w/16,4,1.5,i%4?6:10)
-  for (const [i,dir] of ['S','W','N','E','S'].entries()) label(c,dir,(i-2)*w/2,-6,15,CREAM,'center',SERIF,'bold',3)
-  diamond(c,theta,11,10,'#ff9829','#ffeea4',2)
+  c.fillRect(-w,8,w*2,1.5)
+  for(let i=-16;i<=16;++i) c.fillRect(i*w/16,3,1.2,i%4?4:7)
+  for (const [i,dir] of ['S','W','N','E','S'].entries()) label(c,dir,(i-2)*w/2,-5,12,CREAM,'center',SERIF,'bold',2)
+  diamond(c,theta,9,7,'#ff9829','#ffeea4',1.5)
   c.restore()
 
   if (onScreen || distance(g.player,target)<75) return
@@ -177,6 +168,38 @@ function prompts(c,art,g,boxes,hover) {
   }
 }
 
+function eventBanner(c,g) {
+  if (!g.banner) return
+  const age = g.banner.age
+  const alpha = Math.min(1,age/.12,(2.8-age)/.36)
+  c.save()
+  c.globalAlpha = Math.max(0,alpha)
+  const pulse = 1+.012*Math.sin(age*11)
+  c.translate(640,318)
+  c.scale(pulse,pulse)
+  panel(c,-280,-78,560,156,'rgba(16,13,32,.62)','#d99c50',false)
+  glow(c,0,-8,230,'255,142,26',.2)
+  divider(c,0,-54,440)
+  label(c,g.banner.lit+'/5',0,-12,88,gradient(c,-60,30,'#fffbd0','#ffe083','#ff9a37'),'center',SERIF,'bold',7)
+  tracked(c,'BEACONS LIT!',0,48,34,CREAM,3,SERIF)
+  divider(c,0,68,440)
+  c.restore()
+}
+
+function scorePopup(c,g,view) {
+  if (!g.scorePopup) return
+  const age = g.scorePopup.age
+  const point = view.project(g.scorePopup)
+  const impact = g.flash ? Math.max(0,1-g.flash.age/2.1) : 0
+  const zoom = 1+impact*.34
+  const x = 640+(point.x-640)*zoom+145
+  const y = view.focus+(point.y-view.focus)*zoom-124-age*38
+  c.save()
+  c.globalAlpha = Math.max(0,1-age/1.45)
+  label(c,'+'+g.scorePopup.value,x,y,27,'#ffe283','center',SERIF,'bold',5)
+  c.restore()
+}
+
 export function drawHud(c,env,g,view,boxes,hover) {
   questPanel(c,env.art,g)
   clock(c,g,boxes,hover)
@@ -184,4 +207,6 @@ export function drawHud(c,env,g,view,boxes,hover) {
   supplies(c,env.art,g)
   miniMap(c,env,g,boxes,hover)
   prompts(c,env.art,g,boxes,hover)
+  eventBanner(c,g)
+  scorePopup(c,g,view)
 }

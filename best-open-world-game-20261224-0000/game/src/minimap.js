@@ -160,13 +160,13 @@ function compass(c,x,y) {
 }
 
 export function miniMap(c,env,g,boxes,hover) {
-  const x=982,y=590,w=270,h=181
-  panel(c,x-6,y-6,w+12,h+12,'#231c27',hover==='map'?CREAM:'#cf995b')
+  const x=1044,y=640,w=210,h=140
+  panel(c,x-5,y-5,w+10,h+10,'#231c27b5',hover==='map'?CREAM:'#aa825d',false)
   mapDetails(c,env,g,boxes,x,y,w,h,false)
-  compass(c,x+32,y+11)
-  hit(boxes,'map',x-6,y-6,w+12,h+12)
-  panel(c,x+w-69,y+h-18,66,25,'#1f1a2a','#dbaf6a',false)
-  tracked(c,'TAB',x+w-36,y+h-5,13,CREAM,2)
+  compass(c,x+25,y+9)
+  hit(boxes,'map',x-5,y-5,w+10,h+10)
+  panel(c,x+w-56,y+h-17,53,22,'#1f1a2abf','#dbaf6a',false)
+  tracked(c,'TAB',x+w-29.5,y+h-5,11,CREAM,1.5)
 }
 
 export function atlas(c,env,g,boxes,hover) {

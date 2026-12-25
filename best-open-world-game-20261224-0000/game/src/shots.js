@@ -33,19 +33,32 @@ export function tableau(name, seed) {
     g.flash = null
     advance(g,{ x:0, y:0 },STEP)
   } else if (night) {
-    stand(g,{x:CAMPS[3].x-272, y:CAMPS[3].y+4})
-    g.notice = g.flash = null
+    stand(g,{x:3520,y:1430})
+    g.notice = g.flash = g.banner = g.scorePopup = null
     Object.assign(g.player, { health:18, energy:21, vx:225, running:true, stride:8.3 })
-    g.camera.x += 67
-    g.wolves = [[2418,2226],[2320,2114],[2300,2311],[2745,2050],[2495,2354]]
+    g.camera.x += 42
+    g.wolves = [[3400,1550],[3550,1600],[3650,1250],[3500,1620],[3650,1550]]
       .map(([x,y],i) => wolfAt(x,y,i))
   } else {
     for (let frame=0; frame<24; ++frame) advance(g,{ x:0, y:0 },STEP)
     g.player.health = 76
-    g.wolves = [[2002,1826],[2442,1890],[2114,1942],[1905,1615]]
+    g.wolves = [[2025,1720],[2440,1740],[2050,1650],[2400,1650]]
       .map(([x,y],i) => wolfAt(x,y,i))
+    if (cover) {
+      g.camera.y -= 170
+      Object.assign(g.player,{ vx:138, running:true, stride:8.5 })
+    }
   }
   for (const w of g.wolves) w.facing = Math.sign(g.player.x-w.x)
+  if (cover) {
+    for (const w of g.wolves) {
+      w.fleeing = true
+      w.facing = Math.sign(w.x-g.player.x)
+    }
+    g.flash.age = .12
+    g.banner.age = .12
+    g.scorePopup.age = .12
+  }
   g.events.length = 0
   return g
 }
