@@ -29,6 +29,8 @@
 | [predicted-crypto-race-01](predicted-crypto-race-01/) | 加密货币模拟交易机器人：在两个计分段里各寻找一次入场机会，选动量最强的币种做多或做空。 |
 | [predicted-crypto-race-02](predicted-crypto-race-02/) | 加密货币模拟交易机器人：低频单笔波段策略，双币同向确认后入场，追踪止盈。 |
 | [predicted-stocks-week-01](predicted-stocks-week-01/) | 美股模拟交易机器人：只在日内做多、隔夜空仓，优先控制单日回撤，允许空仓等待信号。 |
+| [predicted-perps-week-01](predicted-perps-week-01/) | 加密永续模拟交易机器人：双币趋势确认、振幅过滤、紧追踪锁利润，每日至多一笔核心波段。 |
+| [predicted-predictions-week-01](predicted-predictions-week-01/) | 预测市场模拟交易机器人：买高概率一侧、分散持仓、止损止盈与日亏暂停。 |
 | [策略沉淀](docs/predicted-strategy.md) | 模拟交易机器人的策略经验总结：振幅与成本过滤、趋势确认、仓位与止损匹配等。 |
 
 ## 小作品

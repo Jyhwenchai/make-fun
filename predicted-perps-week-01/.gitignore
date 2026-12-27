@@ -1,0 +1,8 @@
+bot-state.json
+bot-state.json.tmp
+bot-state.json.*.tmp
+bot-state.dry-run.json
+bot-state.dry-run.json.*.tmp
+PREDICTED.json.tmp
+*.lock
+node_modules/
