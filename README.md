@@ -31,6 +31,8 @@
 | [predicted-stocks-week-01](predicted-stocks-week-01/) | 美股模拟交易机器人：只在日内做多、隔夜空仓，优先控制单日回撤，允许空仓等待信号。 |
 | [predicted-perps-week-01](predicted-perps-week-01/) | 加密永续模拟交易机器人：双币趋势确认、振幅过滤、紧追踪锁利润，每日至多一笔核心波段。 |
 | [predicted-predictions-week-01](predicted-predictions-week-01/) | 预测市场模拟交易机器人：买高概率一侧、分散持仓、止损止盈与日亏暂停。 |
+| [predicted-forex-week-01](predicted-forex-week-01/) | 外汇模拟交易机器人：五对只做多或空仓、趋势三重确认、每日 16:40 纽约时间前全平、日内追踪锁利润。 |
+| [predicted-options-all-week-01](predicted-options-all-week-01/) | 期权模拟交易机器人：Deribit BTC/ETH 铁鹰卖方收权利金、翼保护先行、硬止损与日亏锁定，另含一笔美股期权。 |
 | [策略沉淀](docs/predicted-strategy.md) | 模拟交易机器人的策略经验总结：振幅与成本过滤、趋势确认、仓位与止损匹配等。 |
 
 ## 小作品
