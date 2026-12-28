@@ -20,6 +20,7 @@
 | [The Thirteenth Chime](best-escape-room-game-20261221-1600/) | 密室逃脱：午夜钟表匠工坊落锁，十二分钟内检查房间、解开三道门锁并推门离开。 |
 | [Dune Dash GP](best-kart-racer-game-20261222-1600/) | 卡丁车竞速：在夕阳峡谷与七名车手跑完三圈，画面与音效全部由本地代码生成。 |
 | [Emberfall Vale](best-open-world-game-20261224-0000/) | 开放世界：在黄昏山谷自由探索，点亮五座灯塔，赶在夜幕降临前返回村庄。 |
+| [Alpine Curling](best-curling-game-20261228-2125/) | 冰壶：俯视冰道执红壶对阵 AI，三局各四壶，拖拽投壶、旋向弧线、擦冰与击打，后手定胜负。 |
 
 ## 工具与机器人
 
