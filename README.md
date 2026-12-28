@@ -34,6 +34,7 @@
 | [predicted-predictions-week-01](predicted-predictions-week-01/) | 预测市场模拟交易机器人：买高概率一侧、分散持仓、止损止盈与日亏暂停。 |
 | [predicted-forex-week-01](predicted-forex-week-01/) | 外汇模拟交易机器人：五对只做多或空仓、趋势三重确认、每日 16:40 纽约时间前全平、日内追踪锁利润。 |
 | [predicted-options-all-week-01](predicted-options-all-week-01/) | 期权模拟交易机器人：Deribit BTC/ETH 铁鹰卖方收权利金、翼保护先行、硬止损与日亏锁定，另含一笔美股期权。 |
+| [predicted-crypto-week-02](predicted-crypto-week-02/) | 加密永续模拟交易机器人：BTC/ETH 双币趋势确认、振幅过滤、18+12 拆单、紧追踪锁利润，每日至多一笔核心波段。 |
 | [策略沉淀](docs/predicted-strategy.md) | 模拟交易机器人的策略经验总结：振幅与成本过滤、趋势确认、仓位与止损匹配等。 |
 
 ## 小作品
